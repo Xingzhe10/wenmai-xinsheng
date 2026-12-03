@@ -623,7 +623,7 @@
 
   /* 休息：后台火盆 */
   #restScreen{background:#07070a}
-  .restPlate{position:absolute;inset:0;background:url(素材/场景_篝火/rest_brazier.png) center 46% / cover no-repeat;
+  .restPlate{position:absolute;inset:0;background:url(素材/场景_篝火/rest_brazier.webp) center 46% / cover no-repeat;
     filter:brightness(.97) saturate(1.02)}
   .restPlate::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(5,6,9,.82) 0%,rgba(5,6,9,.32) 16%,rgba(5,6,9,0) 34%,
@@ -764,7 +764,7 @@
 
   /* 铺子：夜巷地铺 */
   #shopScreen{background:#07070a}
-  .shopPlate{position:absolute;inset:0;background:url(素材/场景_铺子/shop_stall.png) center 44% / cover no-repeat;
+  .shopPlate{position:absolute;inset:0;background:url(素材/场景_铺子/shop_stall.webp) center 44% / cover no-repeat;
     filter:brightness(.94) saturate(1.03)}
   .shopPlate::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(5,6,9,.86) 0%,rgba(5,6,9,.34) 16%,rgba(5,6,9,0) 32%,
@@ -816,7 +816,7 @@
 
   /* 宝箱：开箱三选一 */
   #treasureScreen{background:#07070a}
-  .chestPlate{position:absolute;inset:0;background:url(素材/场景_宝箱/chest_scene.png) center 46% / cover no-repeat;
+  .chestPlate{position:absolute;inset:0;background:url(素材/场景_宝箱/chest_scene.webp) center 46% / cover no-repeat;
     filter:brightness(.96) saturate(1.02)}
   .chestPlate::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(5,6,9,.8) 0%,rgba(5,6,9,.3) 16%,rgba(5,6,9,0) 34%,
@@ -891,7 +891,7 @@
     background:
       radial-gradient(72% 68% at 50% 42%,rgba(0,0,0,.04) 0%,rgba(8,2,2,.28) 72%,rgba(6,1,1,.6) 100%),
       linear-gradient(180deg,rgba(62,11,8,.34) 0%,rgba(32,5,4,.14) 40%,rgba(10,2,2,.55) 100%),
-      url(素材/场景_结算/结算_下场门.png) center/cover no-repeat,
+      url(素材/场景_结算/结算_下场门.webp) center/cover no-repeat,
       linear-gradient(180deg,#7d130f,#3a0605);
     animation:drop .45s cubic-bezier(.2,.9,.3,1)}
   #over .bg::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -1048,7 +1048,7 @@
   /* 竖版全图 */
   /* 竖卷铺开：纸面自上而下垂落，上下木轴从中间滑到两端 */
   .routePaper{position:absolute;left:50%;top:0;bottom:0;width:800px;margin-left:-400px;z-index:0;
-    background:url(素材/场景_全图/route_paper.png) center/cover no-repeat;
+    background:url(素材/场景_全图/route_paper.webp) center/cover no-repeat;
     box-shadow:0 0 60px rgba(0,0,0,.85),inset 0 0 60px rgba(70,45,20,.35);
     clip-path:inset(0 0 100% 0);transition:clip-path .95s cubic-bezier(.25,.7,.3,1)}
   .routePaper::after{content:"";position:absolute;inset:0;
@@ -1089,9 +1089,32 @@
     text-align:center;font-weight:900}
   .rnTag{position:absolute;z-index:3;font-size:12px;color:#7a3a1c;font-weight:900;letter-spacing:.1em;white-space:nowrap;
     padding-left:6px;border-left:2px solid rgba(122,58,28,.6);text-shadow:0 1px 0 rgba(255,244,214,.5)}
+  /* 网页版入场页：借首次点击解锁有声播放 */
+  #enterGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(214,168,86,.17) 0%, rgba(11,10,7,0) 56%),
+      radial-gradient(ellipse at 50% 115%, rgba(122,72,32,.20) 0%, rgba(11,10,7,0) 60%),
+      #0b0a07;
+    color:#f2e3c0;text-align:center;cursor:pointer;transition:opacity .55s ease;overflow:hidden}
+  #enterGate::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 46%,rgba(5,4,3,.10) 0%,rgba(5,4,3,.68) 78%,rgba(5,4,3,.86) 100%)}
+  #enterGate .egIn{position:relative;z-index:1;padding:0 6vw}
+  #enterGate .egTitle{font-size:clamp(46px,7vw,96px);letter-spacing:.18em;font-weight:900;
+    text-shadow:0 3px 18px rgba(0,0,0,.85),0 0 42px rgba(240,190,100,.22)}
+  #enterGate .egSub{margin-top:26px;font-size:clamp(14px,1.5vw,19px);letter-spacing:.5em;
+    color:#e8cf9a;opacity:.92;text-indent:.5em}
+  #enterGate .egHint{margin-top:12px;font-size:12px;letter-spacing:.32em;color:#b9a273;opacity:.7;text-indent:.32em}
+  #enterGate.hide{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
+<div id="enterGate" role="button" tabindex="0" aria-label="轻触入场并开启音乐">
+  <div class="egIn">
+    <div class="egTitle">文脉新生</div>
+    <div class="egSub">轻 触 任 意 处 入 场</div>
+    <div class="egHint">点击后开启音乐</div>
+  </div>
+</div>
 <div id="fit">
 <div id="stage">
 
@@ -1121,7 +1144,7 @@
 
   <!-- 标题 -->
   <section id="titleScreen" class="screen on">
-    <img class="tBg" id="tBg" src="素材/开始界面/戏城_即梦D_1600x900.png" alt="">
+    <img class="tBg" id="tBg" src="素材/开始界面/戏城_即梦D_1600x900.webp" alt="">
     <div class="tone"></div>
     <div class="tglow"></div>
     <div class="tMoon"></div>
@@ -1130,7 +1153,7 @@
 
     <div class="slot"><i>伶</i><span id="slotText">存档 01 · 空</span></div>
 
-    <img class="brush" src="素材/开始界面/书法/伶人_书法_狂草锋1_2048x1024_trans.png" alt="伶人">
+    <img class="brush" src="素材/开始界面/书法/伶人_书法_狂草锋1_2048x1024_trans.webp" alt="伶人">
     <p class="eb">西 皮 街 · 第 一 折</p>
     <div class="menuShade"></div>
     <nav>
@@ -1143,7 +1166,7 @@
 
   <!-- 开场赐福 -->
   <section id="introScreen" class="screen">
-    <img class="introBg" src="素材/场景_开场/intro_chest_night.png" alt="">
+    <img class="introBg" src="素材/场景_开场/intro_chest_night.webp" alt="" loading="lazy" decoding="async">
     <div class="introShade"></div>
     <div class="introWrap">
       <div class="npc">
@@ -1226,7 +1249,7 @@
   <!-- 战斗 -->
   <section id="battleScreen" class="screen">
     <div class="battleBg" id="battleBg">
-      <img class="bgPlate" id="bgPlate" src="素材/场景_战斗/plate_stage_v7.png" alt="">
+      <img class="bgPlate" id="bgPlate" src="素材/场景_战斗/plate_stage_v7.webp" alt="" loading="lazy" decoding="async">
       <div class="bgGlow"></div>
       <canvas id="battleDust" width="1600" height="900"></canvas>
       <div class="bgFog"></div>
@@ -2596,6 +2619,7 @@ document.addEventListener("click", function(e){
 });
 
 /* --- BGM：标题用 v1；地图/战斗共用 v2，按时间段循环 --- */
+var BGM_UNLOCKED = false;   /* 网页版：首次手势前不下载 BGM，省首屏流量 */
 var Bgm = {
   cur: null,
   name: null,
@@ -2638,6 +2662,7 @@ var Bgm = {
   play: function(name){
     var c = this.cfg[name];
     if(!c || this.muted) return;
+    if(!BGM_UNLOCKED){ this.pending = name; return; }
     if(this.name === name && this.cur && !this.cur.paused) return;
     var old = this.cur, a = this.get(name);
     this.name = name;
@@ -2685,6 +2710,7 @@ var Bgm = {
 /* 自动播放限制：首个手势后再启动 BGM（声音按钮自己处理，不在这里抢跑） */
 function unlockAudio(e){
   if(e.target && e.target.closest && e.target.closest("#soundBtn")) return;
+  BGM_UNLOCKED = true;
   var n = Bgm.pending || Bgm.name;
   Bgm.pending = null;
   if(n && !Bgm.muted) Bgm.play(n);
@@ -2704,6 +2730,7 @@ var SoundUI = {
   },
   toggle: function(){
     if(!this.armed){
+      BGM_UNLOCKED = true;
       this.armed = true;
       this.on = true;
       Sfx.muted = false;
@@ -2924,10 +2951,10 @@ var NODE_ICON = {battle:"战", elite:"精", treasure:"遗", shop:"铺", rest:"�
 var MAP_START = {x:668, y:3060};
 var HERO_IDLE_SRC = "素材/主角_夜行伶人/idle_out2/frames_keyed/idle_q_80.png";
 var HERO_WALK_SRC = "素材/主角_夜行伶人/walk_out/frames_keyed/walk_q_80.png";
-(function(){
+function preloadHeroMove(){
   var a = new Image(), b = new Image();
   a.src = HERO_IDLE_SRC; b.src = HERO_WALK_SRC;
-})();
+}
 
 function decoBamboo(x, y){
   var s = '<svg style="left:'+x+'px;top:'+y+'px;opacity:.45" width="120" height="230" viewBox="0 0 100 190">';
@@ -2997,13 +3024,13 @@ function foldName(row, r){
 var STREET_BASE = "素材/场景_街景/";
 var STREET_K = 1600 / 1536;
 var STREET_SCENES = {
-  c2:{ bg:"street_c2.png", start:{x:768, y:700},
+  c2:{ bg:"street_c2.webp", start:{x:768, y:700},
        hots:[{x:200, y:506}, {x:654, y:406}, {x:1198, y:506}],
        stands:[{x:320, y:620}, {x:654, y:600}, {x:1080, y:620}] },
-  b2:{ bg:"street_b2.png", start:{x:768, y:532},
+  b2:{ bg:"street_b2.webp", start:{x:768, y:532},
        hots:[{x:300, y:505}, {x:1240, y:505}],
        stands:[{x:300, y:522}, {x:1240, y:522}] },
-  a5:{ bg:"street_a5.png", start:{x:768, y:700},
+  a5:{ bg:"street_a5.webp", start:{x:768, y:700},
        hots:[{x:778, y:491}],
        stands:[{x:768, y:620}] }
 };
@@ -3079,6 +3106,7 @@ function streetRowType(r){
   return "battle";
 }
 function loadStreet(r){
+  if(!BGM_UNLOCKED) return;   /* 入场前不拉街景底图，等真正上街再加载 */
   STREET_ROW = r;
   var sc = STREET_SCENES[streetSceneFor(MAP[r])];
   var bg = $("streetBg");
@@ -3460,9 +3488,9 @@ function fitCardText(el, retry){
 }
 
 var BATTLE_PLATES = {
-  street: "素材/场景_战斗/plate_stage_v7.png",
-  market: "素材/场景_战斗/plate_market_m1_v2.png",
-  backstage: "素材/场景_战斗/plate_backstage_b3_v1.png"
+  street: "素材/场景_战斗/plate_stage_v7.webp",
+  market: "素材/场景_战斗/plate_market_m1_v2.webp",
+  backstage: "素材/场景_战斗/plate_backstage_b3_v1.webp"
 };
 var ENEMY_SPRITE = {
   longtao: "素材/敌人_像素/跟包_128x160_idle.png",
@@ -3487,7 +3515,7 @@ var HERO_HURT = { src:"素材/主角_夜行伶人/伶人_受击_后仰_7f.png", 
 var HERO_ATK = { src:"素材/主角_夜行伶人/伶人_攻击_红绸_9f.png", ms:630 };
 var PLAYER_HURTING = false;
 var PLAYER_ATTACKING = false;
-(function preloadHeroAnim(){ new Image().src = HERO_HURT.src; new Image().src = HERO_ATK.src; })();
+function preloadHeroAnim(){ new Image().src = HERO_HURT.src; new Image().src = HERO_ATK.src; }
 function playHeroAttack(onDone){
   var spr = document.querySelector("#playerBody .heroSprite");
   if(!spr){ if(onDone) onDone(); return; }
@@ -3516,9 +3544,9 @@ function playHeroHurt(){
   }, HERO_HURT.ms);
 }
 var ENEMY_ACTING = false;
-(function preloadEnemyAttacks(){
+function preloadEnemyAttacks(){
   for(var k in ENEMY_ATTACK){ var im = new Image(); im.src = ENEMY_ATTACK[k].src; }
-})();
+}
 function playEnemyAttack(onHit, onDone){
   var B = S.battle;
   var cfg = ENEMY_ATTACK[B.key];
@@ -4102,6 +4130,22 @@ $("continueGame").onclick = function(){
   Sfx.play("click");
   if(!loadSave()) updateSaveSlot();
 };
+</script>
+<script>
+(function(){
+  var gate = document.getElementById("enterGate");
+  if(!gate) return;
+  var done = false;
+  function enter(){
+    if(done) return; done = true;
+    gate.classList.add("hide");
+    setTimeout(function(){ if(gate.parentNode) gate.parentNode.removeChild(gate); }, 650);
+    setTimeout(function(){ try { preloadHeroMove(); preloadHeroAnim(); } catch(e){} }, 900);
+    setTimeout(function(){ try { preloadEnemyAttacks(); } catch(e){} }, 5000);
+  }
+  gate.addEventListener("pointerdown", enter);
+  document.addEventListener("keydown", enter);
+})();
 </script>
 </body>
 </html>
