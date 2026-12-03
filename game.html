@@ -883,6 +883,37 @@
   #winVeil .sealSub{font-size:14px;letter-spacing:.32em;color:#d3bd93;opacity:0;transform:translateY(6px);
     text-shadow:0 2px 10px rgba(0,0,0,.9)}
   #winVeil.stamp .sealSub{opacity:1;transform:none;transition:opacity .35s .12s,transform .35s .12s}
+  #winVeil .brushWrap{display:none}
+  #winVeil.exec .sealWrap{display:none}
+  #winVeil.exec .brushWrap{display:flex;flex-direction:column;align-items:center;position:relative}
+  #winVeil .winAura{position:absolute;left:50%;top:50%;width:1240px;height:560px;
+    margin:-280px 0 0 -620px;pointer-events:none;opacity:0;
+    background:radial-gradient(closest-side,rgba(255,186,96,.3) 0%,rgba(255,150,60,.12) 46%,rgba(255,140,50,0) 72%)}
+  #winVeil.exec.impact .winAura{animation:winAura .7s ease-out}
+  @keyframes winAura{0%{opacity:0;transform:scale(.86)}22%{opacity:.72;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+  #winVeil .brushWord{width:840px;height:auto;display:block;
+    opacity:0;transform:scale(1.22);filter:blur(11px);
+    transition:transform .26s cubic-bezier(.2,.9,.25,1.12),opacity .22s ease,filter .26s ease}
+  #winVeil.exec.stamp .brushWord{opacity:1;transform:scale(1);
+    filter:blur(0) drop-shadow(0 16px 40px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(255,196,120,.22))}
+  #winVeil.exec.impact .brushWrap{animation:winQuiver .42s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes winQuiver{
+    0%,100%{transform:translate(0,0)}
+    12%{transform:translate(-7px,4px)}
+    28%{transform:translate(6px,-5px)}
+    44%{transform:translate(-5px,-3px)}
+    60%{transform:translate(4px,3px)}
+    78%{transform:translate(-2px,1px)}
+  }
+  #winVeil .brushSub{margin-top:4px;font-size:16.5px;font-weight:700;letter-spacing:.5em;color:#e8cf98;
+    padding:7px 26px;opacity:0;transform:translateY(10px);white-space:nowrap;
+    background:radial-gradient(62% 130% at 50% 50%,rgba(5,4,3,.55) 0%,rgba(5,4,3,.24) 55%,rgba(0,0,0,0) 80%);
+    text-shadow:0 2px 6px #000,0 0 18px rgba(0,0,0,.95),0 0 34px rgba(0,0,0,.8);
+    transition:opacity .38s ease,transform .38s ease}
+  #winVeil.exec.stamp .brushSub{opacity:1;transform:translateY(0);transition-delay:.12s}
+  #winVeil .winFlash{position:absolute;inset:0;background:#fff3d6;opacity:0;pointer-events:none}
+  #winVeil.exec.impact .winFlash{animation:winFlash .34s ease-out}
+  @keyframes winFlash{0%{opacity:0}7%{opacity:.8}100%{opacity:0}}
 
   /* 结算 */
   #over{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center}
@@ -1409,6 +1440,12 @@
       <span class="seal"></span>
       <span class="sealSub"></span>
     </div>
+    <div class="brushWrap">
+      <div class="winAura"></div>
+      <img class="brushWord" src="素材/开始界面/书法/定妆_书法_2048x1024_trans.png" alt="">
+      <span class="brushSub">勾脸漫过血线 · 这台就定了</span>
+    </div>
+    <div class="winFlash"></div>
   </div>
 
   <!-- 结算 -->
@@ -1469,7 +1506,7 @@ var CARDS = {
   wen:  {name:"稳架",   cost:1, type:"def", rarity:"common",   text:"获得 7 点格挡，抽 1 张。", fx:[{k:"block",v:7},{k:"draw",v:1}]},
   tan:  {name:"探海",   cost:1, type:"fun", rarity:"common",   text:"抽 2 张牌。", fx:[{k:"draw",v:2}]},
   jiao: {name:"叫好",   cost:0, type:"fun", rarity:"common",   exhaust:true, text:"获得 1 点气口。", fx:[{k:"energy",v:1}]},
-  bu:   {name:"补妆",   cost:0, type:"fun", rarity:"common",   exhaust:true, text:"弃 1 张手牌，施加 4 层勾脸。", fx:[{k:"discard",v:1},{k:"stack",v:4}]},
+  bu:   {name:"补妆",   cost:0, type:"fun", rarity:"common",   exhaust:true, text:"随机弃 1 张手牌，施加 4 层勾脸。", fx:[{k:"discard",v:1},{k:"stack",v:4}]},
   kl:   {name:"开锣",   cost:0, type:"fun", rarity:"common",   maxPerTurn:2, text:"抽 1 张牌，失去 2 点生命。每回合最多 2 次。", fx:[{k:"draw",v:1},{k:"loseHp",v:2}]},
   dc:   {name:"垫场",   cost:1, type:"fun", rarity:"common",   text:"抽 2 张牌；本回合已打出 4 张牌时，再抽 1 张。", fx:[{k:"draw",v:2},{k:"draw",v:1,when:"played4"}]},
   mj:   {name:"描金",   cost:1, type:"atk", rarity:"common",   text:"造成 5 点伤害；若敌人已有勾脸，再施加 4 层。", fx:[{k:"dmg",v:5},{k:"stack",v:4,when:"stacks"}]},
@@ -1481,8 +1518,8 @@ var CARDS = {
   hl:   {name:"回龙",   cost:1, type:"fun", rarity:"uncommon", exhaust:true, text:"获得 2 点气口。", fx:[{k:"energy",v:2}]},
   ying: {name:"硬撑",   cost:0, type:"fun", rarity:"uncommon", maxPerTurn:2, text:"失去 4 点生命，获得 2 点气口。每回合最多 2 次。", fx:[{k:"loseHp",v:4},{k:"energy",v:2}]},
   man:  {name:"满堂彩", cost:0, type:"fun", rarity:"uncommon", maxPerTurn:1, text:"本回合已打出 3 张牌时，获得 2 点气口。每回合最多一次。", fx:[{k:"energyIfPlayed",v:2,cond:3}]},
-  fan:  {name:"返场",   cost:0, type:"fun", rarity:"uncommon", exhaust:true, text:"弃 2 张手牌，获得 2 点气口。", fx:[{k:"discard",v:2},{k:"energy",v:2}]},
-  hx:   {name:"换气",   cost:0, type:"fun", rarity:"uncommon", text:"弃 2 张手牌，获得 6 点格挡。", fx:[{k:"discard",v:2},{k:"block",v:6}]},
+  fan:  {name:"返场",   cost:0, type:"fun", rarity:"uncommon", exhaust:true, text:"随机弃 2 张手牌，获得 2 点气口。", fx:[{k:"discard",v:2},{k:"energy",v:2}]},
+  hx:   {name:"换气",   cost:0, type:"fun", rarity:"uncommon", text:"随机弃 2 张手牌，获得 6 点格挡。", fx:[{k:"discard",v:2},{k:"block",v:6}]},
   gd:   {name:"勾底",   cost:2, type:"fun", rarity:"uncommon", exhaust:true, text:"勾脸层数翻倍，最多增加 10 层。", fx:[{k:"stackDouble",cap:10}]},
   lx:   {name:"亮相",   cost:1, type:"atk", rarity:"uncommon", text:"造成等同于勾脸层数的伤害（最多 15 点）。", fx:[{k:"dmgPerStack",cap:15}]},
   yc:   {name:"压场",   cost:1, type:"def", rarity:"uncommon", exhaust:true, text:"获得等同于勾脸层数的格挡（最多 10 点）。", fx:[{k:"blockPerStack",cap:10}]},
@@ -1727,6 +1764,7 @@ function startBattle(key, elite, boss){
     cardUse:{}, pengtouUsed:0
   };
   S.battle = B;
+  TURN_ENDING = false;
   startTurn();
   return B;
 }
@@ -2335,19 +2373,22 @@ function checkExec(){
   return false;
 }
 
+var TURN_ENDING = false;
 function endTurn(){
-  if(CARD_FLYING || ENEMY_ACTING) return;
+  if(CARD_FLYING || ENEMY_ACTING || TURN_ENDING) return;
   var B = S.battle;
   if(!B || B.over) return;
+  TURN_ENDING = true;
 
   B.discard = B.discard.concat(B.hand);
   B.hand = [];
   S.stats.turns++;
   FX.render();
 
-  if(checkExec()) return;
+  if(checkExec()){ TURN_ENDING = false; return; }
 
   enemyAct(function(){
+    TURN_ENDING = false;
     if(B.over) return;
     B.turn++;
     startTurn();
@@ -2462,14 +2503,17 @@ function lose(){
 function intentOf(){
   var B = S.battle;
   if(!B) return null;
-  var acts = currentActs();
-  var act = acts[B.enemy.actIdx % acts.length];
-  var e = B.enemy;
+  var e = B.enemy, def = ENEMIES[B.key];
+  var flipNow = !!(def.phase2 && !e.phase2 && e.hp <= e.maxHp * def.phase2);
+  var inP2 = e.phase2 || flipNow;
+  var acts = (inP2 && def.acts2) ? def.acts2 : def.acts;
+  var act = acts[flipNow ? 0 : e.actIdx % acts.length];
+  var atkBonus = e.atkBonus + (inP2 ? 2 : 0);
   var fr = [], hasAtk = false, hasDef = false, hasChg = false;
   for(var i=0;i<act.fx.length;i++){
     var f = act.fx[i];
     if(f.k === "eatk"){
-      var d = f.v + e.atkBonus;
+      var d = f.v + atkBonus;
       if(e.charged > 0) d = Math.max(d, e.charged);
       fr.push("攻击 <b>" + (f.times ? d+"×"+f.times : d) + "</b>");
       hasAtk = true;
@@ -2479,7 +2523,7 @@ function intentOf(){
     else if(f.k === "ejunk"){ fr.push("塞入 <b>" + f.v + "</b> 张废牌"); }
     else if(f.k === "ebuff"){ fr.push("攻击力 <b>+" + f.v + "</b>"); }
     else if(f.k === "ethorns"){ fr.push("反伤 <b>" + f.v + "</b>"); }
-    else if(f.k === "ediscard"){ fr.push("弃你 <b>" + f.v + "</b> 张牌"); }
+    else if(f.k === "ediscard"){ fr.push("随机弃你 <b>" + f.v + "</b> 张牌"); }
     else if(f.k === "elessdraw"){ fr.push("你下回合少抽 <b>" + f.v + "</b>"); }
   }
   var kind = hasAtk ? "atk" : hasDef ? "def" : hasChg ? "chg" : "dis";
@@ -2575,6 +2619,7 @@ var Sfx = {
     return this.ctx;
   },
   tone: function(freq, dur, type, delay, vol){
+    if(this.muted) return;
     var ac = this.ac(); if(!ac) return;
     var t0 = ac.currentTime + (delay || 0);
     var o = ac.createOscillator(), g = ac.createGain();
@@ -2898,28 +2943,36 @@ FX.shake = function(who){
 };
 var eliteBonus = false;
 function victoryBeat(kind, done){
-  var v = $("winVeil");
-  v.querySelector(".seal").textContent = kind === "exec" ? "满 堂 彩" : "得 胜";
-  v.querySelector(".sealSub").textContent = kind === "exec"
-    ? "这一刀，台下都叫好"
-    : "角儿谢幕，台口换人";
+  var v = $("winVeil"), isExec = kind === "exec";
+  if(!isExec){
+    v.querySelector(".seal").textContent = "得 胜";
+    v.querySelector(".sealSub").textContent = "角儿谢幕，台口换人";
+  }
   Sfx.play("winGong");
-  v.classList.remove("show", "stamp", "out");
+  v.classList.remove("exec", "show", "stamp", "impact", "out");
   void v.offsetWidth;
+  if(isExec) v.classList.add("exec");
   setTimeout(function(){
     v.classList.add("show");
-    setTimeout(function(){ v.classList.add("stamp"); }, 70);
+    setTimeout(function(){ v.classList.add("stamp"); }, isExec ? 220 : 70);
+    if(isExec){
+      setTimeout(function(){ v.classList.add("impact"); }, 410);
+    }
     setTimeout(function(){
       done();
       v.classList.add("out");
-      setTimeout(function(){ v.classList.remove("show", "stamp", "out"); }, 340);
-    }, 1080);
+      setTimeout(function(){ v.classList.remove("exec", "show", "stamp", "impact", "out"); }, 340);
+    }, isExec ? 2060 : 1080);
   }, 380);
 }
 FX.finishBattle = function(kind){
   if(kind === "lose"){ showOver("lose"); return; }
   if(kind === "exec") Sfx.play("exec");
-  if(S.node && S.node.type === "boss"){ showOver("victory"); return; }
+  if(S.node && S.node.type === "boss"){
+    if(kind === "exec") victoryBeat("exec", function(){ showOver("victory"); });
+    else showOver("victory");
+    return;
+  }
   eliteBonus = !!(S.node && S.node.type === "elite");
   victoryBeat(kind, showReward);
 };
@@ -3401,6 +3454,23 @@ function finishBoon(msg){
   updateHud();
   playInterlude();
 }
+/* 第几趟下夜街：第二趟起换词，回头客不用再听一遍"第一次" */
+var RUN_CNT_KEY = "wenmai_runs_v1";
+function interludeMono(){
+  var n = 0;
+  try {
+    n = parseInt(localStorage.getItem(RUN_CNT_KEY) || "0", 10) || 0;
+    localStorage.setItem(RUN_CNT_KEY, String(n + 1));
+  } catch(e){}
+  if(n <= 0) return "第一次下夜街。";
+  var m = n + 1;
+  var cn = "零一二三四五六七八九";
+  var num = (m < 10) ? cn[m]
+          : (m < 20) ? "十" + (m % 10 ? cn[m % 10] : "")
+          : (m < 100) ? cn[Math.floor(m / 10)] + "十" + (m % 10 ? cn[m % 10] : "")
+          : String(m);
+  return "第" + num + "趟下夜街。";
+}
 /* 赐福后过场：箱光炸开 → 黑场台上主角碎语 → 街上卷轴展开地名 */
 function playInterlude(){
   var ov = $("interlude"),
@@ -3408,6 +3478,8 @@ function playInterlude(){
       mono = ov.querySelector(".mono"),
       scroll = ov.querySelector(".scroll"),
       bg = document.querySelector("#introScreen .introBg");
+  var monoSpan = mono.querySelector("span");
+  if(monoSpan) monoSpan.textContent = "「" + interludeMono() + "」";
   ov.className = "on";
   scroll.classList.remove("open");
   if(bg){ bg.style.transition = "transform 1.3s cubic-bezier(.3,.6,.3,1)"; bg.style.transform = "scale(1.06)"; }
